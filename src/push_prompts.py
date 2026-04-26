@@ -39,8 +39,8 @@ DEFAULT_PROMPT_FILE = PROMPTS_DIR / "bug_to_user_story_v2.yml"
 
 def push_prompt(prompt_file: Path) -> str:
     """Publica o prompt no LangSmith e retorna a URL/identificador público."""
-    from langchain import hub
-
+    from langsmith import Client
+    client = Client()
     yaml_data: dict[str, Any] = load_yaml_prompt(prompt_file)
 
     username = get_username()
@@ -59,15 +59,15 @@ def push_prompt(prompt_file: Path) -> str:
     # hub.push aceita `object`, `description` e às vezes `tags`.
     # Usamos try/except para compatibilidade entre versões do SDK.
     try:
-        url = hub.push(
+        url = client.push_prompt(
             repo_name,
-            chat_prompt,
+            object=chat_prompt,
             description=description,
             tags=tags,
-            public=True,
+            is_public=True,
         )
     except TypeError:
-        url = hub.push(repo_name, chat_prompt)
+        url = client.push_prompt(repo_name, object=chat_prompt)
 
     print(f"[push] publicado com sucesso: {url}")
     return url
