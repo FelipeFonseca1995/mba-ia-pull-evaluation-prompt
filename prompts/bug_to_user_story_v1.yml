@@ -1,0 +1,29 @@
+# Prompt inicial (RUIM) - baseline do desafio.
+# Este é o ponto de partida: prompt curto, genérico, sem persona, sem
+# exemplos e sem formato definido. O objetivo é partir daqui e refatorar
+# em bug_to_user_story_v2.yml usando técnicas avançadas de Prompt Engineering.
+
+name: bug_to_user_story_v1
+version: 1
+description: Transforma bug report em user story (versão inicial, baixa qualidade).
+
+system_prompt: |
+  Você converte bug em user story.
+
+user_prompt: |
+  Bug: {bug_report}
+
+  Escreva a user story.
+
+input_variables:
+  - bug_report
+
+metadata:
+  techniques: []
+  tags:
+    - baseline
+    - low-quality
+  notes: >
+    Prompt intencionalmente ruim: sem persona, sem formato definido, sem
+    critérios de aceite obrigatórios, sem exemplos e sem tratamento de edge
+    cases. Serve de baseline para comparação com o prompt v2 otimizado.
